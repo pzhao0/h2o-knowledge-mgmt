@@ -187,13 +187,13 @@ cd h2o-knowledge-mgmt
 
 ### Configure the installation
 
-Copy the example settings file and add your H2O credentials:
+Copy the example settings file:
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env`. All H2O variables must be set; the installation script stops if one is missing. `.env.example` contains the default values.
+Edit `.env` to add your H2O credentials and set a unique password for each admin account. The installer stops if any required value is empty.
 
 | Variable | Description | Default in `.env.example` |
 | --- | --- | --- |
@@ -202,10 +202,8 @@ Edit `.env`. All H2O variables must be set; the installation script stops if one
 | `H2OGPTE_LICENSE` | h2oGPTe license key, from your trial email | Empty: you must set it |
 | `H2O_CHART_VERSION` | Version of the H2O AI Cloud Helm chart that installs h2oGPTe | `5.2.1` |
 | `NAMESPACE` | Namespace for h2oGPTe | `h2o-knowledge-mgmt` |
-| `KEYCLOAK_ADMIN_PASSWORD` | Password of the Keycloak administrator | A test password |
-| `H2OGPTE_ADMIN_PASSWORD` | Password of the h2oGPTe admin user `test` that the installation creates | A test password |
-
-The default passwords are for testing only. Set your own passwords if other people can reach the h2oGPTe URL.
+| `KEYCLOAK_ADMIN_PASSWORD` | Password of the Keycloak administrator | Empty (required) |
+| `H2OGPTE_ADMIN_PASSWORD` | Password of the h2oGPTe admin user `test` that the installation creates | Empty (required) |
 
 `.env` is excluded from Git. Don't commit it, because it contains your credentials.
 
